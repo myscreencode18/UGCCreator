@@ -1,0 +1,345 @@
+@import "tailwindcss";
+
+
+
+/* =====================================================
+   1. ROOT DESIGN TOKENS (Performance Dark Mode)
+===================================================== */
+
+:root {
+  /* Backgrounds */
+  --bg-primary: #0F172A;     /* Deep Slate */
+  --bg-surface: #1E293B;     /* Midnight Navy */
+
+  /* Accents */
+  --accent-primary: #10B981; /* Electric Emerald */
+  --accent-urgency: #F97316; /* Signal Orange */
+
+  /* Text */
+  --text-primary: #F8FAFC;   /* Ghost White */
+  --text-secondary: #94A3B8; /* Steel Gray */
+
+  /* UI */
+  --radius-cta: 6px;
+  --border-subtle: rgba(255, 255, 255, 0.06);
+}
+
+/* =====================================================
+   2. GLOBAL RESET & BASE STYLES
+===================================================== */
+
+html,
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: "Plus Jakarta Sans", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--accent-primary);
+  color: var(--bg-primary);
+}
+
+/* =====================================================
+   3. TYPOGRAPHY SYSTEM (Modern Authority)
+===================================================== */
+
+/* Primary Headings */
+h1,
+h2 {
+  font-family: "Inter", sans-serif;
+  letter-spacing: -0.025em;
+}
+
+/* Secondary Headings */
+h3,
+h4 {
+  font-family: "Montserrat", sans-serif;
+  letter-spacing: -0.01em;
+}
+
+/* Sizes */
+h1 {
+  font-size: clamp(2.5rem, 5vw, 3.75rem);
+  font-weight: 800;
+}
+
+h2 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 700;
+}
+
+h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+p,
+li,
+span {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  color: var(--text-secondary);
+  line-height: 1.75;
+}
+
+/* Muted text */
+.text-muted {
+  color: var(--text-secondary);
+}
+
+/* =====================================================
+   4. CARDS / SURFACES
+===================================================== */
+
+.card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  padding: 1.5rem;
+}
+
+/* Best Seller Highlight */
+.card--highlight {
+  box-shadow: 0 0 18px rgba(16, 185, 129, 0.22);
+}
+
+/* =====================================================
+   5. BUTTON SYSTEM (High-Intent CTAs)
+===================================================== */
+
+.btn-primary {
+  background-color: var(--accent-primary);
+  color: var(--bg-primary);
+  font-weight: 700;
+  border-radius: var(--radius-cta);
+  padding: 0.75rem 1.75rem;
+  transition: all 0.25s ease;
+}
+
+.btn-primary:hover {
+  box-shadow: 0 0 22px rgba(16, 185, 129, 0.45);
+  transform: translateY(-1px);
+}
+
+.btn-secondary {
+  border: 1px solid var(--text-secondary);
+  color: var(--text-primary);
+  border-radius: var(--radius-cta);
+  padding: 0.75rem 1.75rem;
+}
+
+/* =====================================================
+   6. URGENCY / LIVE AVAILABILITY WIDGET
+===================================================== */
+
+.urgency-box {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--accent-urgency);
+  border-radius: 10px;
+  padding: 1rem 1.25rem;
+  box-shadow: 0 0 14px rgba(249, 115, 22, 0.45);
+}
+
+.urgency-text {
+  color: var(--accent-urgency);
+  font-weight: 600;
+}
+
+/* =====================================================
+   7. TABLES / DATA VISUALS
+===================================================== */
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table th {
+  font-family: "Inter", sans-serif;
+  color: var(--text-primary);
+  text-align: left;
+  font-weight: 600;
+  padding: 0.75rem;
+  border-bottom: 1px solid var(--text-secondary);
+}
+
+.table td {
+  padding: 0.75rem;
+  color: var(--text-secondary);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+}
+
+/* =====================================================
+   8. UTILITY ENHANCERS
+===================================================== */
+
+.glow-emerald {
+  box-shadow: 0 0 20px rgba(16, 185, 129, 0.35);
+}
+
+.glow-orange {
+  box-shadow: 0 0 16px rgba(249, 115, 22, 0.45);
+}
+
+
+/* Trust ticker animation */
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 20s linear infinite;
+}
+
+/* Outline text for About hook */
+.stroke-text {
+  -webkit-text-stroke: 1px rgba(248, 250, 252, 0.3);
+  color: transparent;
+}
+
+/* =========================
+   MAGNETIC CURSOR SYSTEM
+========================= */
+
+.cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 14px;
+  height: 14px;
+  background: var(--accent-primary);
+  border-radius: 50%;
+  pointer-events: none;
+  
+  z-index: 9999;
+
+}
+
+.cursor-label {
+  opacity: 0;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--bg-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  transition: opacity 0.2s ease;
+}
+
+/* Cursor over video */
+.cursor.is-video {
+  width: 72px;
+  height: 72px;
+  background: rgba(16, 185, 129, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cursor.is-video .cursor-label {
+  opacity: 1;
+}
+
+/* Cursor over CTA */
+.cursor.is-cta {
+  width: 24px;
+  height: 24px;
+}
+
+/* Hide on touch */
+@media (hover: none) {
+  .cursor {
+    display: none;
+  }
+}
+
+.phone-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 28px;
+  padding: 10px;
+  background: linear-gradient(
+    180deg,
+    #2a334a,
+    #0f172a
+  );
+  box-shadow:
+    inset 0 0 0 1px rgba(255,255,255,0.08),
+    0 30px 60px rgba(0,0,0,0.5);
+}
+
+.phone-screen {
+  width: 100%;
+  height: 100%;
+  border-radius: 20px;
+  overflow: hidden;
+  background: black;
+}
+
+.phone-notch {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 18px;
+  background: #000;
+  border-radius: 0 0 12px 12px;
+  z-index: 10;
+}
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.5s ease forwards;
+}
+
+/* ===== Scrollbar Enhancement ===== */
+
+/* Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #10B981 #0F172A;
+}
+
+/* Chrome, Edge, Safari */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0F172A; /* Deep Slate */
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #1E293B; /* Midnight Navy */
+  border-radius: 999px;
+  border: 2px solid #0F172A;
+  transition: background-color 0.3s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: #10B981; /* Electric Emerald */
+}
+body {
+  overflow-y: overlay;
+}
+
+::-webkit-scrollbar-thumb {
+  opacity: 0.4;
+}
+
+body:hover ::-webkit-scrollbar-thumb {
+  opacity: 1;
+}
